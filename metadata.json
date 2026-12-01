@@ -1,0 +1,8 @@
+{
+  "name": "forChem — Kimya Simülasyon ve Sanal Laboratuvar",
+  "description": "forChem Sanal Laboratuvar: Her hafta eklenen etkileşimli kimya simülasyonları ve deney düzenekleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

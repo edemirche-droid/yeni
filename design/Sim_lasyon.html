@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="forChem Sanal Laboratuvar: Her hafta eklenen etkileşimli kimya simülasyonları ve deney düzenekleri.">
+  <title>Simülasyon ve Sanal Lab — forChem</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d77f677d21ee5c57===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#005454',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0D6E6E',
+        'light-on-primary-container': '#9DEDEC',
+        'light-secondary': '#476363',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE9E8',
+        'light-on-secondary-container': '#4D6969',
+        'light-tertiary': '#743C1D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#915332',
+        'light-on-tertiary-container': '#FFD8C6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D7DBDA',
+        'light-surface-bright': '#F7FAF9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E2',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3E4948',
+        'light-outline': '#6E7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#84D4D3',
+        'dark-primary': '#84D4D3',
+        'dark-on-primary': '#003737',
+        'dark-primary-container': '#0D6E6E',
+        'dark-on-primary-container': '#9DEDEC',
+        'dark-secondary': '#AECCCC',
+        'dark-on-secondary': '#183535',
+        'dark-secondary-container': '#324E4E',
+        'dark-on-secondary-container': '#A0BEBD',
+        'dark-tertiary': '#FFB692',
+        'dark-on-tertiary': '#532205',
+        'dark-tertiary-container': '#915332',
+        'dark-on-tertiary-container': '#FFD8C6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E2',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E2',
+        'dark-surface-variant': '#3E4948',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889392',
+        'dark-outline-variant': '#3E4948',
+        'dark-inverse-surface': '#E0E3E2',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#016A6A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../anasayfa/Anasayfa.html" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-none">forChem</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant leading-none mt-1">kimya · sanal lab</span>
+          </span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../anasayfa/Anasayfa.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Anasayfa</span>
+          </a>
+          <a href="../simulasyon/Simulasyon.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-gutter-xs">
+            <span data-design-text-token="label-lg">Simülasyon</span>
+          </a>
+          <a href="../blog/Blog.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Blog</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../simulasyon/Simulasyon.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sanal Lab&#39;a Gir</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menüyü aç" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
+        <nav aria-label="Mobil menü" class="flex flex-col gap-gutter-sm">
+          <a href="../anasayfa/Anasayfa.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Anasayfa</a>
+          <a href="../simulasyon/Simulasyon.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">Simülasyon</a>
+          <a href="../blog/Blog.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary">HAFTALIK SANAL LABORATUVAR</span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Etkileşimli Kimya Simülasyonları</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl text-pretty">
+            Her hafta eklenen yeni sanal deneylerle değişkenleri gerçek zamanlı değiştirin, tepkime sonuçlarını gözlemleyin ve teorik bilginizi pekiştirin.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Featured Virtual Lab Workbench -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-tertiary bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-full">Hafta 12 · Aktif Deney</span>
+              <h2 class="font-title text-title-lg text-light-on-surface">Asit–Baz Titrasyon Laboratuvarı</h2>
+            </div>
+            <button id="reset-lab-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Deneyi sıfırla" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sıfırla</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Visual Flask & Burette Stage -->
+            <div class="lg:col-span-6 p-gutter-xl bg-light-surface flex flex-col items-center justify-center gap-gutter-lg border-b lg:border-b-0 lg:border-r border-light-outline-variant">
+              <div class="w-full max-w-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Ölçülen pH</span>
+                  <span id="ph-readout" class="font-mono text-headline-lg text-light-primary tabular-nums">1.00</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Eklenen NaOH</span>
+                  <span id="volume-readout" class="font-mono text-title-lg text-light-on-surface tabular-nums">0.0 mL</span>
+                </div>
+              </div>
+
+              <!-- SVG Burette + Erlenmeyer Flask -->
+              <svg viewBox="0 0 260 280" class="w-56 h-64" role="img" aria-label="Titrasyon düzeneği ve erlenmeyer kabı">
+                <!-- Burette Stand & Tube -->
+                <rect x="122" y="8" width="16" height="92" rx="3" fill="#FFFFFF" stroke="#6E7979" stroke-width="2"></rect>
+                <rect id="burette-liquid" x="124" y="16" width="12" height="76" fill="#005454" opacity="0.25"></rect>
+                <line x1="130" y1="100" x2="130" y2="116" stroke="#6E7979" stroke-width="2"></line>
+                <!-- Erlenmeyer Flask -->
+                <path d="M108 124 L152 124 L152 145 L196 244 C199 252 193 260 184 260 L76 260 C67 260 61 252 64 244 L108 145 Z" fill="#FFFFFF" stroke="#3E4948" stroke-width="2.5"></path>
+                <!-- Solution Inside Flask -->
+                <path id="flask-liquid" d="M84 198 L176 198 L195 244 C198 251 192 258 184 258 L76 258 C68 258 62 251 65 244 Z" fill="#E6F4F4" style="transition: fill 200ms ease-out;"></path>
+                <!-- Flask Neck Rim -->
+                <rect x="104" y="118" width="52" height="8" rx="3" fill="#F1F4F3" stroke="#3E4948" stroke-width="2"></rect>
+              </svg>
+
+              <p id="status-banner" class="font-body text-body-sm text-light-on-surface-variant text-center">
+                Başlangıç çözeltisi: 25.0 mL, 0.10 M HCl. Eşdeğerlik noktası 25.0 mL&#39;dedir.
+              </p>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="lg:col-span-6 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <label for="indicator-select" class="font-label text-label-lg text-light-on-surface">İndikatör Seçimi</label>
+                  <select id="indicator-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+                    <option value="phenolphthalein">Fenolftalein (pH 8.2 – 10.0 · Pembe)</option>
+                    <option value="bromothymol">Bromtimol Mavisi (pH 6.0 – 7.6 · Sarı → Mavi)</option>
+                    <option value="methylorange">Metil Oranj (pH 3.1 – 4.4 · Kırmızı → Sarı)</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <label for="naoh-slider" class="font-label text-label-lg text-light-on-surface">0.10 M NaOH Hacmi (mL)</label>
+                    <span id="slider-val-label" class="font-mono text-mono-md text-light-primary tabular-nums">0.0 mL</span>
+                  </div>
+                  <input id="naoh-slider" type="range" min="0" max="50" step="0.5" value="0" class="w-full accent-light-primary cursor-pointer">
+                  <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span>0 mL</span>
+                    <span>25 mL (Eşdeğerlik)</span>
+                    <span>50 mL</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button id="add-drop-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">+1.0 mL Ekle</span>
+                  </button>
+                  <button id="add-five-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">+5.0 mL Ekle</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Tepkime Denklemi</span>
+                  <span class="font-mono text-mono-md text-light-on-surface">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(s)</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">25 °C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Simulations Archive -->
+      <section class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg pb-section">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md mb-gutter-lg">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Diğer Haftalık Simülasyonlar</h2>
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Simülasyon kategorileri">
+            <button data-sim-filter="all" type="button" aria-pressed="true" class="sim-chip px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Tümü</button>
+            <button data-sim-filter="gazlar" type="button" aria-pressed="false" class="sim-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md cursor-pointer">Gazlar</button>
+            <button data-sim-filter="termodinamik" type="button" aria-pressed="false" class="sim-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md cursor-pointer">Termodinamik</button>
+            <button data-sim-filter="elektrokimya" type="button" aria-pressed="false" class="sim-chip px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-md cursor-pointer">Elektrokimya</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-sim-cat="gazlar" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="sim-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full">Hafta 11</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">PV = nRT</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface">İdeal Gaz Yasası Pistonu</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Sıcaklık ve hacmi değiştirerek gaz moleküllerinin kap çeperine yaptığı basıncı gözlemleyin.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Gazlar · Fizikokimya</span>
+              <span class="font-label text-label-lg text-light-primary">Deneyi Aç</span>
+            </footer>
+          </article>
+
+          <article data-sim-cat="termodinamik" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="sim-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full">Hafta 10</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">ΔH &lt; 0</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface">Kalorimetre ve Tepkime Isısı</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Farklı tuzların suda çözünme entalpilerini ölçün ve sıcaklık değişim grafiğini çıkarın.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Termodinamik</span>
+              <span class="font-label text-label-lg text-light-primary">Deneyi Aç</span>
+            </footer>
+          </article>
+
+          <article data-sim-cat="elektrokimya" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="sim-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-full">Hafta 9</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">E° = 1.10 V</span>
+              </header>
+              <h3 class="font-title text-title-lg text-light-on-surface">Galvanik Pil ve Tuz Köprüsü</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Çinko ve bakır elektrotlar arasındaki elektron akışını ve standart pil potansiyelini inceleyin.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Elektrokimya</span>
+              <span class="font-label text-label-lg text-light-primary">Deneyi Aç</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface">forChem</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            Kimya öğrencileri için sanal laboratuvar ve haftalık bilgi paylaşım platformu.
+          </p>
+        </div>
+
+        <nav aria-label="Alt menü" class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="../anasayfa/Anasayfa.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Anasayfa</a>
+          <a href="../simulasyon/Simulasyon.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Simülasyon</a>
+          <a href="../blog/Blog.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Blog</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Interactive Titration Lab Logic (25 mL 0.10 M HCl + V mL 0.10 M NaOH)
+    const slider = document.getElementById('naoh-slider');
+    const indicatorSelect = document.getElementById('indicator-select');
+    const phReadout = document.getElementById('ph-readout');
+    const volumeReadout = document.getElementById('volume-readout');
+    const sliderValLabel = document.getElementById('slider-val-label');
+    const flaskLiquid = document.getElementById('flask-liquid');
+    const buretteLiquid = document.getElementById('burette-liquid');
+    const statusBanner = document.getElementById('status-banner');
+    const addDropBtn = document.getElementById('add-drop-btn');
+    const addFiveBtn = document.getElementById('add-five-btn');
+    const resetLabBtn = document.getElementById('reset-lab-btn');
+
+    function calcPH(vNaOH) {
+      const Va = 25.0;
+      const Ca = 0.10;
+      const Cb = 0.10;
+      const totalV = Va + vNaOH;
+      const molesH = Va * Ca;
+      const molesOH = vNaOH * Cb;
+      if (Math.abs(molesH - molesOH) < 1e-6) return 7.00;
+      if (molesH > molesOH) {
+        const concH = (molesH - molesOH) / totalV;
+        return -Math.log10(concH);
+      } else {
+        const concOH = (molesOH - molesH) / totalV;
+        return 14.0 + Math.log10(concOH);
+      }
+    }
+
+    function getLiquidColor(ph, indicator) {
+      if (indicator === 'phenolphthalein') {
+        if (ph < 8.2) return '#E6F4F4';
+        if (ph < 9.5) return '#F9C5D5';
+        return '#E85D9C';
+      }
+      if (indicator === 'bromothymol') {
+        if (ph < 6.0) return '#FDE047';
+        if (ph <= 7.6) return '#4ADE80';
+        return '#3B82F6';
+      }
+      // methylorange
+      if (ph < 3.1) return '#F87171';
+      if (ph <= 4.4) return '#FB923C';
+      return '#FACC15';
+    }
+
+    function updateLab() {
+      const vol = parseFloat(slider.value);
+      const ph = calcPH(vol);
+      const indicator = indicatorSelect.value;
+
+      phReadout.textContent = ph.toFixed(2);
+      volumeReadout.textContent = `${vol.toFixed(1)} mL`;
+      sliderValLabel.textContent = `${vol.toFixed(1)} mL`;
+      flaskLiquid.setAttribute('fill', getLiquidColor(ph, indicator));
+
+      const remainingHeight = Math.max(6, 76 - (vol / 50) * 70);
+      buretteLiquid.setAttribute('height', remainingHeight);
+      buretteLiquid.setAttribute('y', 92 - remainingHeight);
+
+      if (Math.abs(vol - 25.0) < 0.01) {
+        statusBanner.textContent = 'Eşdeğerlik noktasına ulaşıldı! (25.0 mL NaOH, pH 7.00)';
+      } else if (vol < 25.0) {
+        statusBanner.textContent = 'Çözelti asidik bölgede. Eşdeğerlik noktası için baz eklemeye devam edin.';
+      } else {
+        statusBanner.textContent = 'Eşdeğerlik noktası geçildi; çözelti bazik bölgede.';
+      }
+    }
+
+    if (slider && indicatorSelect) {
+      slider.addEventListener('input', updateLab);
+      indicatorSelect.addEventListener('change', updateLab);
+      addDropBtn.addEventListener('click', () => {
+        slider.value = Math.min(50, parseFloat(slider.value) + 1.0);
+        updateLab();
+      });
+      addFiveBtn.addEventListener('click', () => {
+        slider.value = Math.min(50, parseFloat(slider.value) + 5.0);
+        updateLab();
+      });
+      resetLabBtn.addEventListener('click', () => {
+        slider.value = 0;
+        updateLab();
+      });
+      updateLab();
+    }
+
+    // Archive filter
+    const simChips = document.querySelectorAll('.sim-chip');
+    const simCards = document.querySelectorAll('.sim-card');
+    simChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-sim-filter');
+        simChips.forEach(c => {
+          const active = c === chip;
+          c.setAttribute('aria-pressed', String(active));
+          if (active) {
+            c.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+            c.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          }
+        });
+        simCards.forEach(card => {
+          const cat = card.getAttribute('data-sim-cat');
+          card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
